@@ -25,7 +25,7 @@ for v in VOICES:
         report["failed"].append(f"{v}: {e}")
 print("voices:", len(report["voices"]), "failed:", report["failed"])
 
-story = " ".join(["In this world, your shadow does your chores. You point at the dishes, and your shadow washes them."] * 26)
+story = " ".join(["In this world, your shadow does your chores. You point at the dishes, and your shadow washes them."] * 34)
 t0 = time.time()
 audio, timing = voice_lines(parse_script("NARRATOR: " + story), {"NARRATOR": {"base": "bm_george", "speed": 0.95}})
 write_wav(f"{OUT}/three-minutes.wav", audio)
@@ -41,4 +41,4 @@ report["two"] = {"seconds": timing["duration"], "speakers": sorted({l["speaker"]
 json.dump(report, open(f"{OUT}/report.json", "w"), indent=1)
 print(json.dumps(report["two"]))
 assert not report["failed"], report["failed"]
-assert report["long"]["seconds"] > 150, report["long"]
+assert report["long"]["seconds"] > 175, report["long"]
