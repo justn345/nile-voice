@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+out/
+*.wav
+*.mp3
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.bin
+.env
