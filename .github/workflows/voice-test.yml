@@ -24,10 +24,6 @@ jobs:
         env:
           OUT: out
         run: python tests/test_real_voices.py
-      - name: Keep results for 1 day (private repo only)
+      - name: Summary (no audio is saved, because this repo is public)
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: voice-test
-          path: out
-          retention-days: 1
+        run: test -f out/report.json && python -c "import json;r=json.load(open('out/report.json'));print('voices made:',len(r['voices']),'failed:',r['failed']);print('long script:',r.get('long'));print('two characters:',r.get('two'))" || true

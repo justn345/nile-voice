@@ -21,3 +21,6 @@ uvicorn nile_voice.server:app
 - `engines/kokoro`, `engines/dia`, `engines/qwen3-tts`: source code copied from each project, licence kept
 - `studio/voicebox`: Voicebox source, the base for the studio screens and engine layout
 - `tests/`: offline tests and the real-voice test run by `.github/workflows/voice-test.yml`
+
+## Privacy
+This repo is public: it holds code only. Scripts, voice tracks and finished videos are never saved here or in run files; jobs send them straight to private storage. Keys live only in hidden secrets.
