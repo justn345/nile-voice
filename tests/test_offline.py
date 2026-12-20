@@ -27,4 +27,6 @@ assert len(t["words"]) == sum(len(l["text"].split()) for l in lines)
 assert all(w["start"] <= w["end"] for w in t["words"])
 a = np.sin(np.arange(RATE) / RATE * 2 * np.pi * 200).astype(np.float32)
 assert abs(len(pitch_shift(a, 12)) - RATE / 2) < 2 and len(pitch_shift(a, 0)) == RATE
+long = parse_script("NARRATOR: " + " ".join(["In this world, your shadow does your chores."] * 60))
+assert len(long) > 1 and sum(len(l["text"]) for l in long) > 2500 and all(len(l["text"]) <= 500 for l in long), [len(l["text"]) for l in long]
 print("offline tests ok:", t["duration"], "s,", len(t["words"]), "words")
