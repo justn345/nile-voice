@@ -16,8 +16,9 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q espeak-ng
       - name: Python packages (CPU only)
         run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q -r requirements.txt
+          python -m unidic download
       - name: Offline tests
         run: python tests/test_offline.py
       - name: Real voices (every voice, 3-minute script, two characters)

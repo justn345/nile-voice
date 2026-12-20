@@ -10,8 +10,9 @@ The voice service behind Nile Motion's Voice Studio.
 ## Run
 ```
 sudo apt-get install espeak-ng
-pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
+python -m unidic download   # Japanese voices only
 python -m nile_voice.speak job.json out.wav out-timing.json
 uvicorn nile_voice.server:app
 ```
